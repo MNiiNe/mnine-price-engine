@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>MNiNE Price Finder</title>
+
+<style>
+body { margin:0; font-family:Arial; background:#0f172a; color:white; }
+
+header { padding:20px; text-align:center; background:#2563eb; }
+
+.search { display:flex; justify-content:center; margin:20px; gap:10px; }
+
+input { width:60%; padding:12px; border-radius:10px; border:none; }
+
+button { padding:12px 18px; background:#22c55e; border:none; color:white; cursor:pointer; }
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+.card {
+    background:#111827;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.card img {
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.content { padding:12px; }
+
+.store { display:flex; align-items:center; gap:10px; }
+
+.store img { width:30px; height:30px; }
+
+.price { color:#22c55e; font-size:18px; font-weight:bold; }
+
+a { color:#38bdf8; display:inline-block; margin-top:10px; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🔥 MNiNE Price Finder</h1>
+</header>
+
+<div class="search">
+<input id="q" placeholder="ابحث عن منتج...">
+<button onclick="search()">بحث</button>
+</div>
+
+<div class="grid" id="results"></div>
+
+<script>
+const db = [
+    {
+        name: "iPhone 17 Pro 256GB",
+        store: "Xcite",
+        logo: "https://logo.clearbit.com/xcite.com",
+        price: 389,
+        img: "https://store.storeimages.cdn-apple.com/iphone.jpg",
+        link: "https://www.xcite.com"
+    },
+    {
+        name: "iPhone 17 Pro 256GB",
+        store: "Best AlYousifi",
+        logo: "https://logo.clearbit.com/best.com.kw",
+        price: 379,
+        img: "https://store.storeimages.cdn-apple.com/iphone.jpg",
+        link: "https://www.best.com.kw"
+    },
+    {
+        name: "Samsung S24",
+        store: "Carrefour",
+        logo: "https://logo.clearbit.com/carrefour.com",
+        price: 299,
+        img: "https://images.samsung.com/s24.jpg",
+        link: "https://www.carrefourkuwait.com"
+    }
+];
+
+function search() {
+    let q = document.getElementById("q").value.toLowerCase();
+    let box = document.getElementById("results");
+
+    box.innerHTML = "";
+
+    let results = db
+        .filter(p => p.name.toLowerCase().includes(q))
+        .sort((a,b) => a.price - b.price);
+
+    if(results.length === 0){
+        box.innerHTML = "<p style='text-align:center'>ما لقينا نتائج 😅</p>";
+        return;
+    }
+
+    results.forEach(p => {
+        box.innerHTML += `
+        <div class="card">
+            <img src="${p.img}">
+            <div class="content">
+
+                <div class="store">
+                    <img src="${p.logo}">
+                    <strong>${p.store}</strong>
+                </div>
+
+                <div>${p.name}</div>
+                <div class="price">${p.price} KWD</div>
+
+                <a href="${p.link}" target="_blank">🛒 شراء</a>
+            </div>
+        </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
